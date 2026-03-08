@@ -1,0 +1,42 @@
+{
+  "name": "pega-aml-bdd",
+  "version": "1.0.0",
+  "description": "BDD Cucumber + Playwright automation for Pega AML application",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:sanity": "cucumber-js --tags @sanity",
+    "test:regression": "cucumber-js --tags @regression",
+    "test:onboarding": "cucumber-js --tags @onboarding",
+    "test:refresh": "cucumber-js --tags @refresh",
+    "test:maintenance": "cucumber-js --tags @maintenance",
+    "test:sar": "cucumber-js --tags @sar",
+    "test:screening": "cucumber-js --tags @screening",
+    "test:wip": "cucumber-js --tags @wip",
+    "test:dry": "cucumber-js --dry-run",
+    "test:parallel": "cucumber-js --parallel 3",
+    "test:rerun": "cucumber-js @reports/rerun.txt",
+    "report": "node scripts/generate-report.js",
+    "lint": "eslint src/ step-definitions/ --ext .ts",
+    "setup": "playwright install --with-deps chromium && cp -n .env.example .env"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@playwright/test": "^1.45.0",
+    "playwright": "^1.45.0",
+    "dotenv": "^16.4.5",
+    "winston": "^3.13.0",
+    "multiple-cucumber-html-reporter": "^3.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
